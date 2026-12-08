@@ -6,92 +6,158 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111827">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Présence">
+  <meta name="apple-mobile-web-app-title" content="Ma présence">
+<link rel="manifest" href="./manifest.json">
   <title>Ma présence</title>
 
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 20px;
       background: #111827;
       color: white;
       font-family: Arial, sans-serif;
     }
 
-    main {
-      width: 85%;
+    .app {
+      width: 100%;
       max-width: 380px;
-      padding: 30px 20px;
+      padding: 30px 22px;
       background: #1f2937;
       border-radius: 24px;
       text-align: center;
     }
 
-    h1 { font-size: 30px; }
+    h1 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
 
-    p { color: #cbd5e1; }
+    .subtitle {
+      color: #cbd5e1;
+      margin-bottom: 30px;
+    }
 
     button {
       width: 100%;
-      padding: 20px;
-      margin-top: 15px;
+      padding: 19px;
+      margin: 10px 0;
       border: none;
       border-radius: 14px;
-      color: white;
       font-size: 18px;
       font-weight: bold;
       cursor: pointer;
+      color: white;
     }
 
-    #present { background: #16a34a; }
-    #absent { background: #dc2626; }
+    #present {
+      background: #16a34a;
+    }
+
+    #absent {
+      background: #dc2626;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
 
     #status {
       margin-top: 25px;
-      padding: 15px;
-      background: #374151;
+      padding: 17px;
       border-radius: 12px;
+      background: #374151;
+      font-size: 17px;
+    }
+
+    .small {
+      margin-top: 22px;
+      color: #9ca3af;
+      font-size: 12px;
     }
   </style>
 </head>
-
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js");
+    });
+  }
+</script>
 <body>
-  <main>
+  <main class="app">
     <h1>Ma présence</h1>
-    <p>Indique ton statut en un clic.</p>
 
-    <button id="present">✓ PRÉSENT</button>
-    <button id="absent">✕ ABSENT</button>
+    <p class="subtitle">
+      Indique ton statut en un clic.
+    </p>
 
-    <div id="status">Aucun statut sélectionné.</div>
+    <button id="present">
+      ✓ PRÉSENT
+    </button>
+
+    <button id="absent">
+      ✕ ABSENT
+    </button>
+
+    <div id="status" aria-live="polite">
+      Chargement du statut...
+    </div>
+
+    <p class="small">
+      Application de gestion de présence
+    </p>
   </main>
 
   <script>
-    const status = document.getElementById("status");
+    const statusBox = document.getElementById("status");
 
-    function choisir(valeur) {
-      localStorage.setItem("monStatut", valeur);
-      afficher(valeur);
+    function updateStatus(status) {
+      localStorage.setItem("monStatut", status);
+
+      if (status === "present") {
+        statusBox.textContent = "Tu es actuellement PRÉSENT ✓";
+      } else {
+        statusBox.textContent = "Tu es actuellement ABSENT ✕";
+      }
     }
 
-    function afficher(valeur) {
-      status.textContent = valeur === "present"
-        ? "Tu es actuellement PRÉSENT ✓"
-        : "Tu es actuellement ABSENT ✕";
+    document.getElementById("present").addEventListener(
+      "click",
+      () => updateStatus("present")
+    );
+
+    document.getElementById("absent").addEventListener(
+      "click",
+      () => updateStatus("absent")
+    );
+
+    const savedStatus = localStorage.getItem("monStatut");
+
+    if (savedStatus) {
+      updateStatus(savedStatus);
+    } else {
+      statusBox.textContent = "Aucun statut sélectionné.";
     }
 
-    document.getElementById("present").onclick = () =>
-      choisir("present");
-
-    document.getElementById("absent").onclick = () =>
-      choisir("absent");
-
-    const sauvegarde = localStorage.getItem("monStatut");
-
-    if (sauvegarde) afficher(sauvegarde);
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .catch(error => console.error(error));
+      });
+    }
   </script>
 </body>
 </html>
+
