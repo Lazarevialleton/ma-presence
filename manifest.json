@@ -1,0 +1,11 @@
+
+{
+  "name": "Ma présence",
+  "short_name": "Présence",
+  "description": "Application de gestion de présence",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#111827"
+}
