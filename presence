@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Présence">
+  <title>Ma présence</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #111827;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      width: 85%;
+      max-width: 380px;
+      padding: 30px 20px;
+      background: #1f2937;
+      border-radius: 24px;
+      text-align: center;
+    }
+
+    h1 { font-size: 30px; }
+
+    p { color: #cbd5e1; }
+
+    button {
+      width: 100%;
+      padding: 20px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 14px;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #present { background: #16a34a; }
+    #absent { background: #dc2626; }
+
+    #status {
+      margin-top: 25px;
+      padding: 15px;
+      background: #374151;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Ma présence</h1>
+    <p>Indique ton statut en un clic.</p>
+
+    <button id="present">✓ PRÉSENT</button>
+    <button id="absent">✕ ABSENT</button>
+
+    <div id="status">Aucun statut sélectionné.</div>
+  </main>
+
+  <script>
+    const status = document.getElementById("status");
+
+    function choisir(valeur) {
+      localStorage.setItem("monStatut", valeur);
+      afficher(valeur);
+    }
+
+    function afficher(valeur) {
+      status.textContent = valeur === "present"
+        ? "Tu es actuellement PRÉSENT ✓"
+        : "Tu es actuellement ABSENT ✕";
+    }
+
+    document.getElementById("present").onclick = () =>
+      choisir("present");
+
+    document.getElementById("absent").onclick = () =>
+      choisir("absent");
+
+    const sauvegarde = localStorage.getItem("monStatut");
+
+    if (sauvegarde) afficher(sauvegarde);
+  </script>
+</body>
+</html>
